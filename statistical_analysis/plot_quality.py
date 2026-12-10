@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3@
 """
 plot_quality.py - Grafici delle metriche qualitative prodotte da evaluate_quality.py.
 
