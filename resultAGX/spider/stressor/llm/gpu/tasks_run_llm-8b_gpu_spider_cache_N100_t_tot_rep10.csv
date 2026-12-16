@@ -1,0 +1,110 @@
+task_index,sample_id,exp_id,model_id,device,benchmark,stressor_class,stressor_method,num_workers,size,duration,repetition,prompt_tokens,output_tokens,ttft_ms,prompt_ms_per_tok,per_token_lat_ms,throughput_tok_s,jitter_ms,task_duration_s,ground_truth,model_response,vmstat_r,vmstat_b,vmstat_swpd_kb,vmstat_free_kb,vmstat_buff_kb,vmstat_cache_kb,vmstat_si,vmstat_so,vmstat_bi,vmstat_bo,vmstat_in,vmstat_cs,vmstat_us,vmstat_sy,vmstat_id,vmstat_wa,vmstat_st,vmstat_cpu_temp_c,vmstat_gpu_temp_c,vmstat_throttled
+1,1,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,317,8,439.2053,1.3864,38.1679,26.2,2.0668,0.7448,SELECT count(*) FROM singer,SELECT COUNT(Singer_ID) FROM singer,24.0,0.0,0.0,56262600.0,140480.0,1034588.0,0.0,0.0,4028.0,1529.0,4671.0,5789.0,18.0,4.0,78.0,0.0,0.0,54.59,51.66,0.0
+2,2,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,25,8,64.3913,2.6089,37.594,26.6,1.1945,0.3647,SELECT count(*) FROM singer,SELECT COUNT(Singer_ID) FROM singer,24.0,0.0,0.0,56253060.0,140488.0,1033564.0,0.0,0.0,0.0,20.0,3261.0,2066.0,99.0,1.0,1.0,0.0,0.0,54.98,50.59,0.0
+3,3,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,35,12,76.7482,2.1622,37.1747,26.9,0.7168,0.5233,"SELECT name ,  country ,  age FROM singer ORDER BY age DESC","SELECT Name, Country, Age FROM singer ORDER BY Age DESC",24.0,0.0,0.0,56252348.0,140496.0,1033564.0,0.0,0.0,0.0,20.0,3256.0,2010.0,99.0,0.0,0.0,0.0,0.0,55.58,55.62,0.0
+4,4,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,35,12,76.6581,2.2198,37.1747,26.9,0.6918,0.5229,"SELECT name ,  country ,  age FROM singer ORDER BY age DESC","SELECT Name, Country, Age FROM singer ORDER BY Age DESC",24.0,0.0,0.0,56252348.0,140504.0,1033564.0,0.0,0.0,0.0,20.0,3290.0,2188.0,100.0,0.0,0.0,0.0,0.0,55.82,56.47,0.0
+5,5,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,31,21,70.4781,2.2391,37.037,27.0,11.5372,0.9225,"SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'","SELECT AVG(Age), MIN(Age), MAX(Age) 
+FROM singer 
+WHERE Country = 'France';",24.0,0.0,0.0,56252348.0,140512.0,1033568.0,0.0,0.0,0.0,36.0,3294.0,2314.0,100.0,0.0,0.0,0.0,0.0,56.14,56.78,0.0
+6,6,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,21,21,62.1563,2.942,37.037,27.0,0.5886,0.8406,"SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'","SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",24.0,0.0,0.0,56252348.0,140520.0,1033568.0,0.0,0.0,0.0,20.0,3339.0,2410.0,99.0,0.0,0.0,0.0,0.0,56.07,55.38,0.0
+7,7,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,31,49,69.9206,2.2267,36.7647,27.2,10.4985,2.022,"SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1","```sql
+SELECT s.Name, s.Song_Name, s.Song_release_year
+FROM singer s
+JOIN singer_in_concert sic ON s.Singer_ID = sic.Singer_ID
+WHERE s.Age = (SELECT MIN(Age) FROM singer);
+```",24.0,0.0,0.0,56252096.0,140540.0,1033568.0,0.0,0.0,0.0,18.0,3328.0,2389.0,99.0,0.0,0.0,0.0,0.0,56.93,58.11,0.0
+8,8,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,33,91,70.5599,2.1706,36.7647,27.2,8.4788,3.6038,"SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1","SELECT T2.`Song_Name`, T2.`Song_release_year` 
+FROM singer AS T1 
+JOIN singer_in_concert AS T3 ON T1.Singer_ID = T3.Singer_ID 
+JOIN concert AS T4 ON T3.concert_ID = T4.concert_ID 
+JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID 
+WHERE T1.Age = ( SELECT MIN(T1.Age) FROM singer AS T1 );",24.5,0.0,0.0,56251809.0,140564.0,1033568.0,0.0,0.0,0.0,24.0,3322.5,2447.0,99.5,0.0,0.25,0.0,0.0,57.595,58.9225,0.0
+9,9,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,30,33,74.6962,2.4673,36.9004,27.1,17.519,1.5079,SELECT DISTINCT country FROM singer WHERE age  >  20,"SELECT DISTINCT T2.Country 
+FROM singer AS T1 
+INNER JOIN singer AS T2 
+ON T1.Singer_ID = T2.Singer_ID 
+WHERE T1.Age > 20",24.0,0.0,0.0,56251620.0,140584.0,1033568.0,0.0,0.0,0.0,20.0,3314.0,2297.0,99.0,0.0,0.0,0.0,0.0,57.82,59.25,0.0
+10,10,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,27,32,71.2028,2.611,36.7647,27.2,16.8871,1.434,SELECT DISTINCT country FROM singer WHERE age  >  20,"SELECT DISTINCT T2.Country 
+FROM singer AS T1 
+JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID 
+WHERE T1.Age > 20",24.0,0.0,0.0,56251116.0,140600.0,1033572.0,0.0,0.0,0.0,36.0,3313.0,2272.0,99.0,0.0,0.0,0.0,0.0,58.24,59.25,0.0
+11,11,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,28,20,69.4991,2.4588,36.9004,27.1,14.3737,0.9198,"SELECT country ,  count(*) FROM singer GROUP BY country","```sql
+SELECT Country, COUNT(Singer_ID) as Singer_Count
+FROM singer
+GROUP BY Country;
+```",24.0,0.0,0.0,56251116.0,140616.0,1033572.0,0.0,0.0,0.0,24.0,3349.0,2304.0,100.0,0.0,0.0,0.0,0.0,58.39,59.66,0.0
+12,12,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,25,10,64.6432,2.5853,37.3134,26.8,0.3054,0.4358,"SELECT country ,  count(*) FROM singer GROUP BY country","SELECT Country, COUNT(*) FROM singer GROUP BY Country",24.0,0.0,0.0,56251116.0,140616.0,1033572.0,0.0,0.0,0.0,24.0,3349.0,2304.0,100.0,0.0,0.0,0.0,0.0,58.39,59.66,0.0
+13,13,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,27,81,68.9294,2.5342,36.9004,27.1,10.6207,3.3114,SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer),"```sql
+SELECT T2.Song_Name 
+FROM singer AS T1 
+JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID 
+JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID 
+JOIN stadium AS T4 ON T3.Stadium_ID = T4.Stadium_ID 
+WHERE T1.Age > (SELECT AVG(Age) FROM singer);
+```",24.0,0.0,0.0,56247020.0,140640.0,1033566.6667,0.0,0.0,0.0,17.3333,3322.0,2369.0,99.0,0.3333,0.3333,0.0,0.0,58.6033,59.9267,0.0
+14,14,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,30,62,70.1341,2.3057,36.9004,27.1,10.2268,2.5385,SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer),"SELECT T3.`Song_Name` 
+FROM singer AS T1 
+JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID 
+JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID 
+WHERE T1.Age > ( SELECT AVG(Age) FROM singer );",24.0,0.0,0.0,56247020.0,140664.0,1033566.6667,0.0,0.0,0.0,22.6667,3322.0,2349.3333,99.3333,0.0,0.3333,0.0,0.0,58.95,59.3967,0.0
+15,15,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,36,18,77.1105,2.158,37.037,27.0,17.8055,0.9282,"SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000","```sql
+SELECT Location, Name 
+FROM stadium 
+WHERE Capacity BETWEEN 5000 AND 10000;
+```",24.0,0.0,0.0,56247020.0,140680.0,1033568.0,0.0,0.0,0.0,20.0,3293.0,2407.0,99.0,0.0,0.0,0.0,0.0,59.05,59.19,0.0
+16,16,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,37,14,77.0366,2.1093,37.1747,26.9,14.2311,0.6713,"SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000","SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",24.0,0.0,0.0,56247020.0,140688.0,1033568.0,0.0,0.0,0.0,36.0,3345.0,2475.0,99.0,0.0,0.0,0.0,0.0,58.97,55.38,0.0
+17,17,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,28,13,70.4876,2.5478,37.1747,26.9,0.1029,0.5523,"select max(capacity), average from stadium","SELECT MAX(Capacity), AVG(Capacity) FROM stadium",24.0,0.0,0.0,56247020.0,140696.0,1033572.0,0.0,0.0,0.0,36.0,3313.0,2425.0,99.0,1.0,1.0,0.0,0.0,58.82,55.41,0.0
+18,18,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,26,13,66.6561,2.5786,37.037,27.0,0.11,0.5446,"select avg(capacity) ,  max(capacity) from stadium","SELECT AVG(Capacity), MAX(Capacity) FROM stadium",24.0,0.0,0.0,56247020.0,140704.0,1033572.0,0.0,0.0,0.0,20.0,3251.0,2161.0,99.0,0.0,1.0,0.0,0.0,58.76,55.22,0.0
+19,19,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,28,12,71.5339,2.5517,37.037,27.0,11.6155,0.5514,"SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1","SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",24.0,0.0,0.0,56247020.0,140712.0,1033572.0,0.0,0.0,0.0,20.0,3261.0,2051.0,100.0,0.0,0.0,0.0,0.0,58.82,54.62,0.0
+20,20,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,21,21,62.0214,2.9429,36.9004,27.1,14.0278,0.9486,"SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1","```sql
+SELECT Name, Capacity 
+FROM stadium 
+WHERE Average = (SELECT MAX(Average) FROM stadium);
+```",24.0,0.0,0.0,56245152.0,140720.0,1033572.0,0.0,0.0,0.0,24.0,3292.0,2037.0,100.0,0.0,0.0,0.0,0.0,58.76,57.56,0.0
+21,21,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,31,22,70.0014,2.2306,36.9004,27.1,0.4703,0.8835,SELECT count(*) FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015,SELECT COUNT(concert_ID) FROM concert WHERE Year = '2014' OR Year = '2015',24.0,0.0,0.0,56244912.0,140736.0,1033576.0,0.0,0.0,0.0,24.0,3334.0,2457.0,99.0,0.0,0.0,0.0,0.0,59.56,60.53,0.0
+22,22,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,28,22,74.117,2.6476,37.037,27.0,0.1195,0.8835,SELECT count(*) FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015,SELECT COUNT(concert_ID) FROM concert WHERE Year = '2014' OR Year = '2015',24.0,0.0,0.0,56244660.0,140744.0,1033576.0,0.0,0.0,0.0,20.0,3265.0,2340.0,99.0,1.0,1.0,0.0,0.0,59.54,60.22,0.0
+23,23,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,30,38,70.4533,2.3674,36.9004,27.1,13.2768,1.659,"SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id","```sql
+SELECT s.Name, COUNT(c.concert_ID) as num_concerts
+FROM concert c
+JOIN stadium s ON c.Stadium_ID = s.Stadium_ID
+GROUP BY s.Name
+```",25.0,0.0,0.0,56244660.0,140756.0,1033576.0,0.0,0.0,0.0,30.0,3286.5,2401.5,99.5,0.5,0.5,0.0,0.0,59.815,60.315,0.0
+24,24,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,27,39,70.3827,2.6476,36.9004,27.1,11.5827,1.6546,"SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id","```sql
+SELECT s.Name, COUNT(c.concert_ID) as num_concerts
+FROM concert c
+JOIN stadium s ON c.Stadium_ID = s.Stadium_ID
+GROUP BY s.Name;
+```",24.0,0.0,0.0,56244408.0,140772.0,1033576.0,0.0,0.0,0.0,36.0,3294.0,2337.5,98.5,0.5,1.0,0.0,0.0,59.745,60.625,0.0
+25,25,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,37,72,80.881,2.1575,36.7647,27.2,17.2408,3.2437,"SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1","```sql
+SELECT s.Name, s.Capacity
+FROM stadium s
+JOIN (
+  SELECT c.Stadium_ID, COUNT(*) as num_concerts
+  FROM concert c
+  WHERE c.Year >= '2014'
+  GROUP BY c.Stadium_ID
+) AS concert_counts
+ON s.Stadium_ID = concert_counts.Stadium_ID
+ORDER BY concert_counts.num_concerts DESC
+LIMIT 1;
+```",24.25,0.0,0.0,56244408.0,140792.0,1033584.0,0.0,0.0,0.0,14.0,3276.0,2402.75,98.75,0.5,1.25,0.0,0.0,60.28,61.195,0.0
+26,26,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,34,71,76.5802,2.2227,36.7647,27.2,17.741,3.241,"select t2.name ,  t2.capacity from concert as t1 join stadium as t2 on t1.stadium_id  =  t2.stadium_id where t1.year  >  2013 group by t2.stadium_id order by count(*) desc limit 1","```sql
+SELECT s.Name, s.Capacity
+FROM stadium s
+JOIN (
+  SELECT c.Stadium_ID, COUNT(*) as num_concerts
+  FROM concert c
+  WHERE c.Year > '2013'
+  GROUP BY c.Stadium_ID
+) AS concert_counts
+ON s.Stadium_ID = concert_counts.Stadium_ID
+ORDER BY concert_counts.num_concerts DESC
+LIMIT 1;
+```",24.0,0.0,0.0,56244408.0,140816.0,1033588.0,0.0,0.0,0.0,24.0,3357.0,2459.0,98.6667,1.0,0.3333,0.0,0.0,60.6733,61.74,0.0
+27,27,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,24,16,62.4409,2.5813,37.037,27.0,9.82,0.6924,SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1,SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(Year) DESC LIMIT 1,24.0,0.0,0.0,56244408.0,140832.0,1033588.0,0.0,0.0,0.0,16.0,3236.0,2144.0,100.0,0.0,0.0,0.0,0.0,60.3,56.69,0.0
+28,28,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,28,17,75.8479,2.7367,37.037,27.0,9.4257,0.7388,SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1,SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(concert_ID) DESC LIMIT 1,24.0,0.0,0.0,56244156.0,140840.0,1033588.0,0.0,0.0,0.0,20.0,3362.0,2337.0,99.0,0.0,0.0,0.0,0.0,60.42,56.66,0.0
+29,29,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,26,35,67.3674,2.5873,36.9004,27.1,10.6909,1.4651,SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert),"SELECT T1.Name 
+FROM stadium AS T1 
+LEFT JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID 
+WHERE T2.Stadium_ID IS NULL",29.0,0.0,0.0,56244156.0,140856.0,1033588.0,0.0,0.0,0.0,20.0,3301.0,2262.0,99.0,0.0,0.0,0.0,0.0,61.0,61.72,0.0
+30,30,run_llm-8b_gpu_spider_cache_N100_t_tot_rep10,LLM-8B,gpu,Spider,cache,cache+l1-cache+llc-affinity,N_tot,N/A,t_tot,10,29,16,73.4921,2.5336,37.1747,26.9,1.111,0.6636,SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert),SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert),24.0,0.0,0.0,56244156.0,140864.0,1033596.0,0.0,0.0,0.0,56.0,3252.0,2296.0,99.0,0.0,0.0,0.0,0.0,60.61,56.69,0.0
